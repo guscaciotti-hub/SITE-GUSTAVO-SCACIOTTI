@@ -53,7 +53,7 @@ mark { background: none; color: var(--gelo); outline: 1px dashed var(--gelo); ou
 
 /* Seções */
 .secao { padding-top: clamp(4rem, 9vw, 7rem); }
-.secao > .w > * + * { margin-top: 1.75rem; }
+.secao > .w:not(.duas) > * + * { margin-top: 1.75rem; }
 .abre { padding-top: clamp(2.5rem, 7vw, 5rem); }
 .abre h1 + p { margin-top: 1.5rem; }
 .abre .lead + p { margin-top: 1.1rem; }
