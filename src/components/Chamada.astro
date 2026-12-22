@@ -1,0 +1,15 @@
+---
+const {
+  titulo = 'Me conta como está a sua aquisição hoje.',
+  texto = 'O que você vende, para quem, e onde a venda trava. A conversa começa pelo negócio, não pela ferramenta.',
+} = Astro.props as { titulo?: string; texto?: string };
+---
+<section class="secao">
+  <div class="w">
+    <div class="chamada">
+      <h2>{titulo}</h2>
+      <p>{texto}</p>
+      <a class="botao" href="/contato/">Falar com Gustavo Scaciotti</a>
+    </div>
+  </div>
+</section>

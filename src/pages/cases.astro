@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import Txt from '../components/Txt.astro';
+import Chamada from '../components/Chamada.astro';
+import { casesPublicaveis } from '../data/conteudo';
+import { falta } from '../data/site';
+const cases = await casesPublicaveis();
+---
+<Base
+  titulo="Cases de tráfego pago de Gustavo Scaciotti"
+  descricao="Cases de Gustavo Scaciotti com contexto, o que foi feito e o resultado. Só clientes ativos e que autorizaram. Clientes dos EUA aparecem sem nome."
+  tipo="CollectionPage" trilha={[{ nome: 'Cases', url: '/cases/' }]}
+>
+  <section class="abre">
+    <div class="w">
+      <h1>Cases</h1>
+      <p class="lead">Aqui só entra cliente ativo e que autorizou. Clientes dos EUA aparecem sem nome. A lista é curta por causa disso, e prefiro assim.</p>
+    </div>
+  </section>
+  {cases.map(({ data: c }) => (
+    <section class="secao">
+      <div class="w duas">
+        <div><h2>{c.cliente}</h2><p style="margin-top:.6rem">{c.segmento}</p></div>
+        <div class="pilha">
+          <h3>Contexto</h3><p><Txt t={c.contexto} /></p>
+          <h3>O que foi feito</h3><ul class="itens">{c.feito.map((f) => <li><Txt t={f} /></li>)}</ul>
+          <h3>Resultado</h3><p><Txt t={c.resultado} /></p>
+        </div>
+      </div>
+    </section>
+  ))}
+  <section class="secao">
+    <div class="w duas">
+      <h2>Empresa de serviços nos EUA</h2>
+      <p><Txt t={falta('case anônimo de cliente dos EUA: segmento, contexto, o que foi feito e resultado. Sem nome, dono, site ou cidade')} /></p>
+    </div>
+  </section>
+  <section class="secao"><div class="w"><p>Resultado varia de negócio para negócio. Nenhum case é promessa de que o mesmo vai acontecer com você.</p></div></section>
+  <Chamada />
+</Base>

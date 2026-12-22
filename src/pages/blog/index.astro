@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import ListaArtigos from '../../components/ListaArtigos.astro';
+import { artigos } from '../../data/conteudo';
+import { categorias, type Categoria } from '../../data/site';
+import { abs, ref } from '../../data/schema';
+const itens = await artigos();
+const usadas = [...new Set(itens.map((a) => a.data.categoria))] as Categoria[];
+---
+<Base
+  titulo="Blog de Gustavo Scaciotti sobre tráfego pago"
+  descricao="Artigos de Gustavo Scaciotti sobre tráfego pago, aquisição de clientes e publicidade na saúde. Cada artigo responde a uma pergunta, logo no começo."
+  tipo="CollectionPage" trilha={[{ nome: 'Blog', url: '/blog/' }]}
+  pagina={{ mainEntity: { '@id': abs('/blog/#blog') } }}
+  schema={[{
+    '@type': 'Blog', '@id': abs('/blog/#blog'), name: 'Blog de Gustavo Scaciotti', url: abs('/blog/'), inLanguage: 'pt-BR', author: ref.pessoa,
+    blogPost: itens.map((a) => ({ '@id': `${abs(`/blog/${a.id}/`)}#artigo` })),
+  }]}
+>
+  <section class="abre">
+    <div class="w">
+      <h1>Blog</h1>
+      <p class="lead">Cada artigo responde a uma pergunta. A resposta vem primeiro, o detalhe depois.</p>
+      <p>Por assunto: {usadas.map((c, i) => <>{i > 0 && ', '}<a href={`/blog/categoria/${c}/`}>{categorias[c].nome}</a></>)}</p>
+    </div>
+  </section>
+  <section class="secao" style="padding-top:3rem"><div class="w"><ListaArtigos itens={itens} /></div></section>
+</Base>

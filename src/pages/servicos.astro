@@ -1,0 +1,101 @@
+---
+import Base from '../layouts/Base.astro';
+import Txt from '../components/Txt.astro';
+import Chamada from '../components/Chamada.astro';
+import { falta } from '../data/site';
+import { metodo } from '../data/metodo';
+import { abs, ref } from '../data/schema';
+const servico = (id: string, name: string, description: string, area: string, publico: string) => ({
+  '@type': 'Service', '@id': `${abs('/servicos/')}#${id}`, name, description, provider: ref.empresa,
+  areaServed: { '@type': 'Country', name: area }, audience: { '@type': 'Audience', audienceType: publico },
+});
+---
+<Base
+  titulo="Serviços de tráfego pago e mentoria | Gustavo Scaciotti"
+  descricao="Gestão estratégica de tráfego pago, consultoria e mentoria para gestores e agências, e gestão de anúncios para clientes em dólar, com Gustavo Scaciotti."
+  trilha={[{ nome: 'Serviços', url: '/servicos/' }]}
+  schema={[
+    servico('gestao', 'Gestão estratégica de tráfego pago', 'Planejamento, operação e medição de campanhas no Meta Ads e no Google Ads.', 'Brasil', 'Clínicas, consultórios e negócios premium'),
+    servico('mentoria', 'Consultoria e mentoria para gestores e agências', 'Apoio a gestores de tráfego e agências para escalar e atender clientes em dólar.', 'Brasil', 'Gestores de tráfego e agências'),
+    servico('dolar', 'Gestão de tráfego para clientes em dólar', 'Gestão de Meta Ads e Google Ads para empresas de serviço nos EUA.', 'Estados Unidos', 'Empresas de serviço'),
+  ]}
+>
+  <section class="abre">
+    <div class="w">
+      <h1>Serviços</h1>
+      <p class="lead">Gustavo Scaciotti trabalha em três frentes: gestão estratégica de tráfego pago, consultoria e mentoria para gestores e agências, e gestão para clientes em dólar.</p>
+    </div>
+  </section>
+
+  <section class="secao" id="gestao">
+    <div class="w duas">
+      <h2>Gestão estratégica de tráfego pago</h2>
+      <div class="pilha">
+        <p class="lead">Para clínicas, consultórios e negócios premium que já vendem e querem trazer mais cliente pelo Google e pelo Meta.</p>
+        <p>Apertar botão qualquer um aprende. O que faz diferença é saber por que o contato não virou venda. Por isso a gestão cobre a conta de anúncio e o que vem depois dela.</p>
+        <h3>O que entra</h3>
+        <ul class="itens">
+          <li>Campanhas no Google Ads: pesquisa, campanhas locais e remarketing.</li>
+          <li>Campanhas no Meta Ads: Instagram e Facebook.</li>
+          <li>Criação dos anúncios.</li>
+          <li>Rastreamento e conversões configurados.</li>
+          <li>Relatório toda sexta e contato direto comigo.</li>
+        </ul>
+        <h3>O que pode entrar, conforme o diagnóstico</h3>
+        <ul class="itens">
+          <li>Site e página de conversão.</li>
+          <li>Atendimento com IA no WhatsApp.</li>
+          <li>CRM e estrutura comercial.</li>
+          <li>Conteúdo e posicionamento de especialista.</li>
+        </ul>
+        <h3>Como começa</h3>
+        <p>Diagnóstico, plano e configuração, campanhas rodando, relatório. Nessa ordem.</p>
+        <h3>Não é para você se</h3>
+        <p>Quer resultado sem investir em anúncio, ou só precisa impulsionar post.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="w">
+      <h2>Para clínicas e consultórios: Método Convênio Zero</h2>
+      <p>Quem depende de convênio trabalha com uma tabela que não é sua. O método organiza a aquisição de paciente particular em quatro etapas. <a href="/blog/o-que-e-metodo-convenio-zero/">O que é o Método Convênio Zero</a>.</p>
+      <ol class="etapas">{metodo.map(([n, t]) => <li><h3>{n}</h3><p>{t}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="secao" id="conformidade">
+    <div class="w duas">
+      <h2>Marketing dentro das regras do CFO</h2>
+      <div class="pilha">
+        <p>Muito dentista deixa de divulgar o que o conselho permite, por medo ou por informação velha. Outros fazem o que é vedado sem saber. Os dois perdem.</p>
+        <p>Toda campanha de odontologia que eu subo é revisada contra essas regras antes de ir ao ar. Promessa de resultado, tabela de preços e anúncio sem identificação do profissional ficam de fora.</p>
+        <p><a href="/blog/o-que-o-cfo-permite-em-anuncio-de-dentista/">O que o CFO permite e o que veda em anúncio de dentista</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" id="mentoria">
+    <div class="w duas">
+      <h2>Consultoria e mentoria para gestores e agências</h2>
+      <div class="pilha">
+        <p class="lead">Para gestores de tráfego e agências que já operam e querem escalar, inclusive com clientes em dólar.</p>
+        <p>Não é curso para aprender a subir campanha. É trabalho sobre a sua carteira, a sua entrega e o tipo de cliente que você atende.</p>
+        <p><Txt t={falta('formato da mentoria: individual ou grupo, duração, temas e critério de entrada')} /></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" id="dolar">
+    <div class="w duas">
+      <h2>Gestão para clientes em dólar</h2>
+      <div class="pilha">
+        <p class="lead">Para empresas de serviço nos EUA que precisam de anúncio no Google e no Meta.</p>
+        <p>Cada mercado tem seu jeito de comprar e sua plataforma dominante. A campanha é pensada para o mercado de lá, não traduzida da campanha daqui.</p>
+        <p>Clientes dos EUA são sempre anônimos neste site. É regra, não esquecimento.</p>
+        <p><Txt t={falta('segmentos atendidos nos EUA e idioma do atendimento')} /></p>
+      </div>
+    </div>
+  </section>
+  <Chamada />
+</Base>

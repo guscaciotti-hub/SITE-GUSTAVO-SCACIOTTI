@@ -1,40 +1,56 @@
-# gustavoscaciotti.com.br
+# Site pessoal de Gustavo Scaciotti
 
-Site pessoal do Gustavo Scaciotti (link da bio do Instagram). Uma página, mesmo design system da Evoluze (Inter, teal `#00D4C6` / `#053B37`, card de case no padrão da Evoluze).
+Site estático em [Astro](https://astro.build), sem JavaScript no navegador. Todo o conteúdo sai no HTML.
 
-| Arquivo | O que é |
+```bash
+npm install
+npm run dev         # abre em http://localhost:4321
+npm run build       # gera a pasta dist/
+npm run validar     # confere títulos, links, canonical e dados estruturados
+npm run pendencias  # lista os [PREENCHER] que ainda aparecem no site
+```
+
+## Onde mexer
+
+| O quê | Onde |
 |---|---|
-| `index.html` | **O site pronto pra subir.** Um arquivo só, com todas as imagens embutidas (~650 KB). Gerado, não editar direto. |
-| `src/index.html` | Fonte editável: é aqui que se mexe. |
-| `assets/` | Fotos e logos otimizados (WebP), reaproveitados do repositório da Evoluze. |
-| `build.py` | `python3 build.py` gera o `index.html` a partir de `src/` + `assets/`. |
+| Verba, clientes, WhatsApp, LinkedIn | `src/data/site.ts`. O que está `null` aparece como [PREENCHER] |
+| Domínio | `site` em `astro.config.mjs` |
+| Fotos | `src/assets/fotos/` (veja o LEIA-ME de lá) |
+| Artigos | `src/content/blog/` |
+| Cases | `src/content/cases/`. Só aparece com `ativo: true` e `autorizado: true` |
+| Perguntas frequentes | `src/data/faq.ts` |
+| Textos das páginas | `src/pages/` |
 
-## Seções
+## Novo artigo
 
-1. Hero: foto, "Estrategista de marketing e growth", "Penso como dono do negócio, não como apertador de botão", números
-2. Quem é o Gustavo: trajetória (vendas → gerente comercial → growth → Evoluze), formação, segmentos
-3. Operação 360º: posicionamento de marca em destaque + 4 camadas (Estratégia, Aquisição, Estrutura, Criação)
-4. Agências me terceirizam
-5. Cases: Costa Atacadão, Dra. Nicole Vargas, Emme Arquitetura
-6. À frente da Evoluze
-7. Clientes
-8. CTA: WhatsApp / e-mail
+Crie `src/content/blog/minha-pergunta.md`. O nome do arquivo vira o endereço.
 
-## Prévia
+```markdown
+---
+titulo: A pergunta que o artigo responde?
+descricao: Resumo de até 160 caracteres.
+data: 2027-01-10
+atualizado: 2027-02-01   # opcional
+categoria: trafego-pago  # clinicas-e-consultorios, publicidade-na-saude, trafego-pago ou gestores-de-trafego
+rascunho: true           # opcional; tire para publicar
+faq:
+  - p: Pergunta?
+    r: Resposta.
+---
 
-Link fixo, atualizado a cada alteração: https://claude.ai/artifact/23pBsWM8qLbSNC6MgBpT7y
-(`python3 build.py <arquivo>` gera a versão de prévia, sem as tags de documento.)
+Resposta direta no primeiro parágrafo. Depois o detalhe, com subtítulos ##.
+```
 
-## De onde vem o conteúdo
+O bloco de perguntas, os dados estruturados, o sitemap, o `llms.txt` e a página da categoria se atualizam sozinhos.
 
-Design system, textos e números dos cases, logos e fotos: site da Evoluze (`guscaciotti-hub/SITE-BAIXADA`, o que está no ar em evoluzemarketing.com.br). Primária `#009DA3`, fundo escuro `#101828 → #0B1220`, fonte do sistema.
+## Regras de conteúdo
 
-## Pendências (tudo que está marcado com contorno tracejado no site)
+- Nenhum número sem confirmação de Gustavo Scaciotti.
+- Cliente só com autorização e ativo. Clientes dos EUA sempre anônimos: sem nome, dono, site ou cidade.
+- Sem CRO e sem faturamento de cliente. Sem garantia de resultado.
+- A Evoluze é "assessoria de marketing estratégico".
 
-Procure `PREENCHER` em `src/index.html`:
+## Publicação
 
-- **Contatos**: no bloco `CONTATO` do `<script>` no fim do arquivo, preencher `whatsapp` (ex.: `5513999999999`), `email` e `instagram`. Todos os botões passam a usar esses valores.
-- **Agências**: nome, cidade, UF e logo de cada uma (6 cards; é só duplicar ou apagar um `.ag-card`).
-- **Mídia gerenciada**: o site da Evoluze diz "+R$ 25M" no topo e "R$ 5M+" mais abaixo. Este site usa R$ 25M; confirmar.
-
-Depois de editar: `python3 build.py` e subir o `index.html`.
+No Netlify, o `netlify.toml` bloqueia a produção enquanto houver [PREENCHER]. As prévias sobem normalmente.

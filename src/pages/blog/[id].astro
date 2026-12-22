@@ -1,0 +1,48 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import Chamada from '../../components/Chamada.astro';
+import { artigos, dataBR } from '../../data/conteudo';
+import { categorias } from '../../data/site';
+import { abs, faqSchema, ref } from '../../data/schema';
+export async function getStaticPaths() {
+  return (await artigos()).map((artigo) => ({ params: { id: artigo.id }, props: { artigo } }));
+}
+const { artigo } = Astro.props;
+const d = artigo.data;
+const { Content } = await render(artigo);
+const caminho = `/blog/${artigo.id}/`;
+const url = abs(caminho);
+const iso = (x: Date) => x.toISOString().slice(0, 10);
+const atualizado = d.atualizado ?? d.data;
+const cat = categorias[d.categoria].nome;
+---
+<Base
+  titulo={`${d.titulo} | Gustavo Scaciotti`} descricao={d.descricao}
+  trilha={[{ nome: 'Blog', url: '/blog/' }, { nome: cat, url: `/blog/categoria/${d.categoria}/` }, { nome: d.titulo, url: caminho }]}
+  pagina={{ mainEntity: { '@id': `${url}#artigo` } }}
+  artigo={{ publicado: iso(d.data), atualizado: iso(atualizado), categoria: cat }}
+  schema={[
+    {
+      '@type': 'BlogPosting', '@id': `${url}#artigo`, headline: d.titulo, description: d.descricao, url,
+      datePublished: iso(d.data), dateModified: iso(atualizado), inLanguage: 'pt-BR', articleSection: cat,
+      author: ref.pessoa, publisher: ref.pessoa, image: abs('/og.png'), mainEntityOfPage: { '@id': `${url}#pagina` },
+    },
+    faqSchema(url, d.faq),
+  ]}
+>
+  <article class="abre">
+    <div class="w">
+      <div class="artigo">
+        <h1>{d.titulo}</h1>
+        <p class="meta">
+          Por <a href="/sobre/" rel="author">{d.autor}</a>. Publicado em <time datetime={iso(d.data)}>{dataBR(d.data)}</time>{d.atualizado && <>, atualizado em <time datetime={iso(d.atualizado)}>{dataBR(d.atualizado)}</time></>}. Em <a href={`/blog/categoria/${d.categoria}/`}>{cat}</a>.
+        </p>
+        <div class="prosa"><Content /><h2>Perguntas frequentes</h2></div>
+        <div style="margin-top:1.5rem"><Faq itens={d.faq} /></div>
+      </div>
+    </div>
+  </article>
+  <Chamada />
+</Base>

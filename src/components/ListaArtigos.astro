@@ -1,0 +1,18 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { categorias } from '../data/site';
+import { dataBR } from '../data/conteudo';
+const { itens, nivel = 'h2' } = Astro.props as { itens: CollectionEntry<'blog'>[]; nivel?: 'h2' | 'h3' };
+const H = nivel;
+---
+<ul class="artigos">
+  {itens.map((a) => (
+    <li>
+      <H><a href={`/blog/${a.id}/`}>{a.data.titulo}</a></H>
+      <p>{a.data.descricao}</p>
+      <p class="meta">
+        <a href={`/blog/categoria/${a.data.categoria}/`}>{categorias[a.data.categoria].nome}</a>, <time datetime={a.data.data.toISOString().slice(0, 10)}>{dataBR(a.data.data)}</time>
+      </p>
+    </li>
+  ))}
+</ul>

@@ -1,0 +1,6 @@
+---
+// Texto simples com [PREENCHER: ...] destacado.
+const { t } = Astro.props as { t: string };
+const partes = t.split(/(\[PREENCHER: [^\]]+\])/);
+---
+{partes.map((x) => (x.startsWith('[PREENCHER') ? <mark>{x}</mark> : x))}

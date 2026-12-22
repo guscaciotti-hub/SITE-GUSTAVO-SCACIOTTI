@@ -1,0 +1,8 @@
+---
+import Txt from './Txt.astro';
+import type { Pergunta } from '../data/schema';
+const { itens } = Astro.props as { itens: Pergunta[] };
+---
+<div class="faq">
+  {itens.map(({ p, r }) => <div><h3>{p}</h3><p><Txt t={r} /></p></div>)}
+</div>

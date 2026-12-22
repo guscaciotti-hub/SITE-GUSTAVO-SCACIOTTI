@@ -1,0 +1,16 @@
+---
+// Para publicar uma foto, salve em src/assets/fotos/<nome>.jpg (ou png/webp). O espaço se preenche sozinho.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props { nome: string; alt: string; prioridade?: boolean }
+const { nome, alt, prioridade = false } = Astro.props;
+const fotos = import.meta.glob<{ default: ImageMetadata }>('/src/assets/fotos/*.{jpg,jpeg,png,webp}', { eager: true });
+const foto = Object.entries(fotos).find(([c]) => c.split('/').pop()!.replace(/\.\w+$/, '') === nome)?.[1].default;
+---
+{foto ? (
+  <figure class="foto">
+    <Image src={foto} alt={alt} widths={[360, 540, 720, 1080]} sizes="(min-width: 56rem) 23rem, 90vw" loading={prioridade ? 'eager' : 'lazy'} fetchpriority={prioridade ? 'high' : 'auto'} />
+  </figure>
+) : (
+  <figure class="foto vazia"><mark>[PREENCHER: foto real "{nome}". Texto alternativo previsto: {alt}]</mark></figure>
+)}

@@ -1,0 +1,119 @@
+---
+import '../styles/global.css';
+import inter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import grotesk from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
+import Monograma from '../components/Monograma.astro';
+import { site, evoluze } from '../data/site';
+import { abs, entidades, ref } from '../data/schema';
+
+interface Props {
+  titulo: string;
+  descricao: string;
+  tipo?: string; // tipo schema.org da página
+  trilha?: { nome: string; url: string }[]; // sem a Home, terminando na página atual
+  schema?: Record<string, unknown>[];
+  pagina?: Record<string, unknown>;
+  artigo?: { publicado: string; atualizado: string; categoria: string };
+  indexar?: boolean;
+}
+const { titulo, descricao, tipo = 'WebPage', trilha = [], schema = [], pagina = {}, artigo, indexar = true } = Astro.props;
+const caminho = Astro.url.pathname;
+const url = abs(caminho);
+const og = abs('/og.png');
+const fontes = `
+@font-face{font-family:'Inter';src:url('${inter}') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Space Grotesk';src:url('${grotesk}') format('woff2');font-weight:300 700;font-display:swap}`;
+const menu = [
+  ['Sobre', '/sobre/'], ['Serviços', '/servicos/'], ['Cases', '/cases/'],
+  ['Blog', '/blog/'], ['Perguntas', '/perguntas-frequentes/'], ['Contato', '/contato/'],
+];
+const migalhas = [{ nome: 'Início', url: '/' }, ...trilha];
+const grafo = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    ...entidades,
+    {
+      '@type': tipo, '@id': `${url}#pagina`, url, name: titulo, description: descricao,
+      inLanguage: 'pt-BR', isPartOf: ref.site,
+      ...(trilha.length && { breadcrumb: { '@id': `${url}#trilha` } }),
+      ...pagina,
+    },
+    ...(trilha.length ? [{
+      '@type': 'BreadcrumbList', '@id': `${url}#trilha`,
+      itemListElement: migalhas.map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: m.nome, item: abs(m.url) })),
+    }] : []),
+    ...schema,
+  ],
+};
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    <meta name="author" content={site.nome} />
+    {indexar ? <link rel="canonical" href={url} /> : <meta name="robots" content="noindex" />}
+    <link rel="preload" href={inter} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={grotesk} as="font" type="font/woff2" crossorigin />
+    <style is:inline set:html={fontes}></style>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#0A0B0F" />
+    <meta property="og:type" content={artigo ? 'article' : 'website'} />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={site.nome} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Gustavo Scaciotti, estrategista de tráfego pago e growth" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {artigo && <meta property="article:published_time" content={artigo.publicado} />}
+    {artigo && <meta property="article:modified_time" content={artigo.atualizado} />}
+    {artigo && <meta property="article:section" content={artigo.categoria} />}
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(grafo).replace(/</g, '\\u003c')} />
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <div class="w">
+        <a class="marca" href="/"><Monograma />Gustavo Scaciotti</a>
+        <nav aria-label="Principal">
+          <ul class="menu">
+            {menu.map(([n, h]) => <li><a href={h} aria-current={caminho.startsWith(h) ? 'page' : undefined}>{n}</a></li>)}
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="conteudo">
+      {trilha.length > 0 && (
+        <nav class="trilha w" aria-label="Você está em">
+          <ol>
+            {migalhas.map((m, i) => <li>{i < migalhas.length - 1 ? <a href={m.url}>{m.nome}</a> : <span aria-current="page">{m.nome}</span>}</li>)}
+          </ol>
+        </nav>
+      )}
+      <slot />
+    </main>
+    <footer class="rodape">
+      <div class="w">
+        <div>
+          <p><strong>Gustavo Scaciotti</strong></p>
+          <p>{site.cargo}. Fundador da <a href={evoluze.url}>Evoluze</a>, assessoria de marketing estratégico em São Vicente/SP.</p>
+        </div>
+        <nav aria-label="Rodapé">
+          <ul>{menu.map(([n, h]) => <li><a href={h}>{n}</a></li>)}</ul>
+        </nav>
+        <ul>
+          <li><a href={site.instagram} rel="me">Instagram @gustavo.scaciotti</a></li>
+          <li><a href={evoluze.url}>evoluzemarketing.com.br</a></li>
+          {site.linkedin && <li><a href={site.linkedin} rel="me">LinkedIn</a></li>}
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>

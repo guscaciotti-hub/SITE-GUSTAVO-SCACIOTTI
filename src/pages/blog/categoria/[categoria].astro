@@ -1,0 +1,20 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ListaArtigos from '../../../components/ListaArtigos.astro';
+import { artigos } from '../../../data/conteudo';
+import { categorias, type Categoria } from '../../../data/site';
+export async function getStaticPaths() {
+  const todos = await artigos();
+  return [...new Set(todos.map((a) => a.data.categoria))].map((categoria) => ({
+    params: { categoria }, props: { itens: todos.filter((a) => a.data.categoria === categoria) },
+  }));
+}
+const id = Astro.params.categoria as Categoria;
+const { itens } = Astro.props;
+const { nome, descricao } = categorias[id];
+---
+<Base titulo={`${nome}: artigos de Gustavo Scaciotti`} descricao={descricao} tipo="CollectionPage"
+  trilha={[{ nome: 'Blog', url: '/blog/' }, { nome, url: `/blog/categoria/${id}/` }]}>
+  <section class="abre"><div class="w"><h1>{nome}</h1><p class="lead">{descricao}</p></div></section>
+  <section class="secao" style="padding-top:3rem"><div class="w"><ListaArtigos itens={itens} /></div></section>
+</Base>

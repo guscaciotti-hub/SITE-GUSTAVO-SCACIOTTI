@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import Txt from '../components/Txt.astro';
+import Chamada from '../components/Chamada.astro';
+import { evoluze, falta } from '../data/site';
+import { ref } from '../data/schema';
+---
+<Base
+  titulo="Sobre Gustavo Scaciotti: trajetória e forma de trabalho"
+  descricao="A trajetória de Gustavo Scaciotti: da CLT aos primeiros clientes em plataformas, a fundação da Evoluze e o que ele faz, e não faz, em tráfego pago hoje."
+  tipo="AboutPage" trilha={[{ nome: 'Sobre', url: '/sobre/' }]} pagina={{ mainEntity: ref.pessoa }}
+>
+  <section class="abre">
+    <div class="w duas hero">
+      <div>
+        <h1>Sobre Gustavo Scaciotti</h1>
+        <p class="lead">Gustavo Scaciotti é estrategista de tráfego pago e growth e fundador da <a href={evoluze.url}>Evoluze</a>. Tem mais de 15 anos em marketing e mais de 10 em tráfego pago. Trabalha em São Vicente/SP, na Baixada Santista.</p>
+        <p>Penso assim: anúncio é meio. Se o contato chega e ninguém responde, o problema não está na campanha, e subir verba só aumenta o desperdício.</p>
+      </div>
+      <Foto nome="trabalhando" alt="Gustavo Scaciotti trabalhando no computador, analisando campanhas de anúncios" />
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="w">
+      <h2>Trajetória</h2>
+      <ol class="linhas">
+        <li><h3>CLT</h3><p>Comecei com carteira assinada. <Txt t={falta('cargo, tipo de empresa e período')} /></p></li>
+        <li><h3>Primeiros clientes, por plataformas</h3><p>Os primeiros clientes por conta própria vieram por plataformas. <Txt t={falta('quais plataformas, ano e tipo de projeto')} /></p></li>
+        <li><h3>A Evoluze</h3><p>O trabalho virou empresa. A Evoluze é uma assessoria de marketing estratégico: junta estratégia, tráfego pago e operação comercial na mesma conversa. <Txt t={falta('ano de fundação')} /></p></li>
+        <li><h3>Hoje</h3><p>Cuido de Meta Ads e Google Ads para clínicas, consultórios, negócios premium e empresas de serviço nos EUA. E ajudo gestores de tráfego e agências a escalar e a atender clientes em dólar.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="w duas" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr))">
+      <div class="pilha">
+        <h2>O que eu faço</h2>
+        <ul class="itens">
+          <li>Começo pelo negócio: oferta, margem, atendimento. A campanha vem depois.</li>
+          <li>Configuro o rastreamento antes de discutir resultado.</li>
+          <li>Olho o caminho inteiro, do anúncio à venda fechada.</li>
+          <li>Falo direto com o cliente, sem intermediário.</li>
+          <li>Reviso anúncio de saúde contra as regras do conselho antes de publicar.</li>
+        </ul>
+      </div>
+      <div class="pilha">
+        <h2>O que eu não faço</h2>
+        <ul class="itens">
+          <li>Não garanto faturamento, número de pacientes nem de vendas.</li>
+          <li>Não trabalho só para impulsionar post.</li>
+          <li>Não vendo curtida, alcance ou clique como se fosse resultado.</li>
+          <li>Não aumento verba para compensar atendimento ruim.</li>
+          <li>Não cito cliente que não autorizou.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <Chamada />
+</Base>

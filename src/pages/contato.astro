@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, evoluze, falta, telefone } from '../data/site';
+import { ref } from '../data/schema';
+---
+<Base
+  titulo="Contato | Gustavo Scaciotti"
+  descricao="Fale com Gustavo Scaciotti sobre gestão de tráfego pago, mentoria para gestores e agências ou anúncios para clientes em dólar. São Vicente/SP."
+  tipo="ContactPage" trilha={[{ nome: 'Contato', url: '/contato/' }]} pagina={{ mainEntity: ref.pessoa }}
+>
+  <section class="abre">
+    <div class="w">
+      <h1>Contato</h1>
+      <p class="lead">Diga o que você vende, para quem, e onde a venda trava. Com isso a primeira resposta já sai útil.</p>
+      <p class="acoes" style="margin-top:2rem">
+        {site.whatsapp && <a class="botao" href={`https://wa.me/${site.whatsapp}`}>Chamar no WhatsApp</a>}
+        <a class={site.whatsapp ? undefined : 'botao'} href={site.instagram} rel="me">Chamar no Instagram</a>
+      </p>
+    </div>
+  </section>
+  <section class="secao">
+    <div class="w duas">
+      <h2>Canais oficiais</h2>
+      <dl class="ficha">
+        <div><dt>WhatsApp</dt><dd>{site.whatsapp ? <a href={`https://wa.me/${site.whatsapp}`}>{telefone(site.whatsapp)}</a> : <mark>{falta('WhatsApp oficial')}</mark>}</dd></div>
+        <div><dt>Instagram</dt><dd><a href={site.instagram} rel="me">@gustavo.scaciotti</a></dd></div>
+        <div><dt>LinkedIn</dt><dd>{site.linkedin ? <a href={site.linkedin} rel="me">Gustavo Scaciotti</a> : <mark>{falta('URL do LinkedIn')}</mark>}</dd></div>
+        <div><dt>Empresa</dt><dd><a href={evoluze.url}>Evoluze, evoluzemarketing.com.br</a></dd></div>
+        <div><dt>Cidade</dt><dd>São Vicente/SP, Baixada Santista</dd></div>
+      </dl>
+    </div>
+  </section>
+</Base>
